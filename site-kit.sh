@@ -213,7 +213,7 @@ ask P_UBUNTU "Ubuntu desktop (VM 103)? (y/n)" "n"; P_UBUNTU=$(yn "$P_UBUNTU")
 ask P_CF "Cloudflare tunnel connector (CT 105)? (y/n)" "n"; P_CF=$(yn "$P_CF")
 if [ "$P_CF" = y ] && ! pct exec 105 -- test -s /etc/cloudflared/token 2>/dev/null && [ ! -s /root/.site-kit-cf-token ]; then
   echo "  Cloudflare dashboard > Zero Trust > Networks > Tunnels > Create (Cloudflared) > copy the token (the long string after --token)."
-  echo "  Public hostnames (e.g. Proxmox :8006, HA :8123) are added there too. The token is stored only in CT 105."
+  echo "  Public hostnames (e.g. Proxmox :8006, HA :80) are added there too. The token is stored only in CT 105."
   if [ -n "${CF_TOKEN:-}" ]; then t=$CF_TOKEN; elif [ -t 0 ]; then read -r -s -p "  tunnel token (hidden): " t; echo; else t=""; fi
   [ -n "$t" ] && ( umask 077; printf '%s\n' "${t##* }" > /root/.site-kit-cf-token ); unset t CF_TOKEN
 fi
